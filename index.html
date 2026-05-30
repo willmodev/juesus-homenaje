@@ -64,6 +64,13 @@
         <!-- Comilla decorativa dorada -->
         <span class="quote-mark" aria-hidden="true">&ldquo;</span>
 
+        <!-- Separador ornamental dorado (encima de la frase) -->
+        <div class="divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-orn">&#10070;</span>
+          <span class="divider-line"></span>
+        </div>
+
         <!-- Frase memorial -->
         <blockquote class="quote">
           <p class="quote-text">
@@ -96,8 +103,9 @@
           </span>
         </h1>
 
-        <!-- Ancla dorada en línea propia -->
-        <span class="anchor" aria-hidden="true">
+        <!-- Ancla dorada en línea propia, flanqueada por líneas -->
+        <div class="anchor" aria-hidden="true">
+          <span class="anchor-rule"></span>
           <!-- Lucide: Anchor (SVG inline) -->
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -105,7 +113,8 @@
             <line x1="12" y1="22" x2="12" y2="8" />
             <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
           </svg>
-        </span>
+          <span class="anchor-rule"></span>
+        </div>
 
         <!-- Subtítulo / rol -->
         <p class="role">Suboficial de la Armada Nacional</p>

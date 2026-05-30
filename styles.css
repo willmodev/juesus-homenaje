@@ -6,6 +6,7 @@
 /* ---------- Tokens / paleta exacta ---------- */
 :root {
   --navy-deep: #081120;   /* azul naval profundo — overlay base */
+  --deep-sea:  #0D2A40;   /* azul oscuro de fondo — se funde con el mar */
   --ocean:     #0F3D5E;   /* azul océano — gradientes suaves */
   --warm-white:#F8F6F2;   /* blanco cálido — texto principal */
   --gold:      #C7A86D;   /* dorado tenue — nombre y detalles */
@@ -25,7 +26,7 @@ html, body {
   padding: 0;
   height: 100dvh;
   overflow: hidden;           /* sin scroll */
-  background: var(--navy-deep);
+  background: var(--deep-sea);
 }
 
 body {
@@ -87,11 +88,11 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(8, 17, 32, 0) 0%,
-    rgba(8, 17, 32, 0) 45%,
-    rgba(8, 17, 32, 0.50) 66%,
-    rgba(8, 17, 32, 0.90) 85%,
-    var(--navy-deep) 100%
+    rgba(13, 42, 64, 0) 0%,
+    rgba(13, 42, 64, 0) 45%,
+    rgba(13, 42, 64, 0.48) 66%,
+    rgba(13, 42, 64, 0.88) 85%,
+    var(--deep-sea) 100%
   );
 }
 
@@ -140,11 +141,15 @@ img { display: block; max-width: 100%; }
   display: block;
   font-family: "Cormorant Garamond", serif;
   font-weight: 600;
-  font-size: clamp(2.6rem, 11vw, 3.6rem);
-  line-height: 0.2;
-  height: 0.55em;
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  line-height: 0.5;
+  height: 0.34em;
   color: var(--gold);
   opacity: 0.9;
+}
+/* Acerca la separación a la comilla (quita el exceso de espacio vertical) */
+.quote-mark + .divider {
+  margin-top: -0.5rem;
 }
 
 /* ---------- Frase memorial ---------- */
@@ -160,7 +165,7 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
   color: var(--warm-white);
   font-size: clamp(1.14rem, 4.9vw, 1.5rem);
-  line-height: 1.35;
+  line-height: 1.22;
   letter-spacing: 0.005em;
   margin: 0.24em 0;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
@@ -236,12 +241,25 @@ img { display: block; max-width: 100%; }
   background: rgba(199, 168, 109, 0.6);
 }
 
-/* ---------- Ancla en línea propia ---------- */
+/* ---------- Ancla en línea propia, flanqueada por líneas ---------- */
 .anchor {
-  display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: clamp(180px, 62%, 260px);
   color: var(--gold);
   opacity: 0.9;
   animation: textFade 1.4s ease-out 0.92s both;
+}
+.anchor svg { flex: none; }
+.anchor-rule {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(199, 168, 109, 0.6));
+}
+.anchor-rule:last-child {
+  background: linear-gradient(90deg, rgba(199, 168, 109, 0.6), transparent);
 }
 
 /* ---------- Subtítulo / rol ---------- */
@@ -262,8 +280,8 @@ img { display: block; max-width: 100%; }
   margin: 0;
   font-family: "Great Vibes", "Cormorant Garamond", cursive;
   font-weight: 400;
-  font-size: clamp(1.45rem, 6.2vw, 1.95rem);
-  line-height: 1.05;
+  font-size: clamp(1.1rem, 4.6vw, 1.45rem);
+  line-height: 1.1;
   color: var(--gold);
   opacity: 0.95;
   animation: textFade 1.4s ease-out 1.05s both;
@@ -364,15 +382,15 @@ img { display: block; max-width: 100%; }
   position: absolute;
   bottom: -40px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%,
-    rgba(248, 246, 242, 0.65),
-    rgba(199, 168, 109, 0.28) 45%,
-    rgba(199, 168, 109, 0.08) 70%,
-    transparent 74%);
+  background: radial-gradient(circle at 50% 50%,
+    rgba(199, 168, 109, 0.38),
+    rgba(199, 168, 109, 0.20) 55%,
+    rgba(199, 168, 109, 0.06) 75%,
+    transparent 80%);
   border: 1px solid rgba(199, 168, 109, 0.30);
   box-shadow:
-    0 0 9px rgba(199, 168, 109, 0.28),
-    inset 0 0 6px rgba(248, 246, 242, 0.18);
+    0 0 8px rgba(199, 168, 109, 0.25),
+    inset 0 0 6px rgba(199, 168, 109, 0.18);
   opacity: 0;
   animation: floatUp linear infinite;
 }
