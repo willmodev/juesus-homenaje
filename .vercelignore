@@ -3,4 +3,10 @@
 cancion.mp3
 # maqueta de referencia
 diseño.png
+# códigos QR (son para imprimir, no para servir en la web)
+qr-homenaje.png
+qr-homenaje-navy.png
+qr-homenaje.svg
+# documentación
+README.md
 .git
