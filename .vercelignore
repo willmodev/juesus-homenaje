@@ -1,0 +1,6 @@
+# Archivos que no deben subirse al deploy
+# pista original sin recortar (la pagina solo usa homenaje.mp3)
+cancion.mp3
+# maqueta de referencia
+diseño.png
+.git

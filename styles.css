@@ -288,84 +288,166 @@ img { display: block; max-width: 100%; }
 }
 
 /* =============================================================
-   Botón de audio — dorado, pill, glass
+   Botón de audio — waveform dorado con play central
    ============================================================= */
 .audio-btn {
-  margin-top: clamp(0.3rem, 1dvh, 0.7rem);
+  position: relative;
+  margin-top: clamp(0.4rem, 1.4dvh, 0.9rem);
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.5vw, 0.85rem);
   min-height: 56px;          /* touch target cómodo (>44px) */
-  padding: 0.6rem 1.5rem 0.6rem 0.7rem;
-  border-radius: 999px;      /* pill */
-  border: 1px solid rgba(199, 168, 109, 0.75);
-  background:
-    linear-gradient(180deg, rgba(15, 61, 94, 0.30), rgba(8, 17, 32, 0.55));
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  padding: 0.5rem 0.75rem 0.85rem;
+  border: none;
+  background: transparent;
   color: var(--gold);
   cursor: pointer;
-  box-shadow:
-    0 8px 28px -12px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(248, 246, 242, 0.08);
-  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.4s ease, background 0.3s ease;
+  transition: transform 0.25s ease, filter 0.3s ease;
   animation: textFade 1.4s ease-out 1.15s both;
 }
-
-.audio-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
-.audio-btn:active { transform: translateY(0) scale(0.99); }
-.audio-btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+/* Línea base de la onda */
+.audio-btn::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(199, 168, 109, 0.7) 25%, rgba(199, 168, 109, 0.7) 75%, transparent);
 }
 
-/* Disco del icono — dorado */
-.audio-icon {
+.audio-btn:hover { transform: translateY(-1px); }
+.audio-btn:active { transform: translateY(0) scale(0.98); }
+.audio-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+/* Onda: barras de distintas alturas */
+.wave {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5px, 1vw, 4px);
+  height: 38px;
+}
+.wave i {
+  display: block;
+  width: clamp(2.5px, 0.9vw, 3.5px);
+  height: var(--h, 50%);
+  min-height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--gold), rgba(199, 168, 109, 0.45));
+  transform-origin: center;
+  transition: height 0.3s ease;
+}
+
+/* Núcleo: círculo con play / pausa */
+.audio-core {
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(199, 168, 109, 0.28), rgba(15, 61, 94, 0.22));
-  border: 1px solid rgba(199, 168, 109, 0.6);
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle, rgba(199, 168, 109, 0.16), rgba(15, 61, 94, 0.10) 70%);
   color: var(--gold);
+  box-shadow: 0 0 18px -6px rgba(199, 168, 109, 0.5);
 }
-.audio-icon svg { grid-area: 1 / 1; }     /* music y pause apilados */
-.icon-pause { display: none; }
+.audio-core svg { grid-area: 1 / 1; }
+.audio-core .icon-play { margin-left: 2px; }   /* centra ópticamente el triángulo */
+.audio-core .icon-pause { display: none; }
 
-.audio-text {
+/* Estado reproduciendo: swap de icono + ecualizador animado + glow del círculo */
+.audio-btn.is-playing .icon-play { display: none; }
+.audio-btn.is-playing .icon-pause { display: block; }
+.audio-btn.is-playing .audio-core {
+  animation: corePulse 2.4s ease-in-out infinite;
+}
+.audio-btn.is-playing .wave i {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.wave-left  i:nth-child(1) { animation-delay: -0.1s; }
+.wave-left  i:nth-child(2) { animation-delay: -0.5s; }
+.wave-left  i:nth-child(3) { animation-delay: -0.2s; }
+.wave-left  i:nth-child(4) { animation-delay: -0.7s; }
+.wave-left  i:nth-child(5) { animation-delay: -0.3s; }
+.wave-left  i:nth-child(6) { animation-delay: -0.6s; }
+.wave-left  i:nth-child(7) { animation-delay: -0.4s; }
+.wave-right i:nth-child(1) { animation-delay: -0.45s; }
+.wave-right i:nth-child(2) { animation-delay: -0.15s; }
+.wave-right i:nth-child(3) { animation-delay: -0.65s; }
+.wave-right i:nth-child(4) { animation-delay: -0.25s; }
+.wave-right i:nth-child(5) { animation-delay: -0.55s; }
+.wave-right i:nth-child(6) { animation-delay: -0.35s; }
+.wave-right i:nth-child(7) { animation-delay: -0.05s; }
+
+/* =============================================================
+   Pantalla de entrada — el primer toque inicia la música
+   ============================================================= */
+.intro {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.25;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  color: var(--warm-white);
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(120% 80% at 50% 46%, rgba(8, 17, 32, 0.30), rgba(8, 17, 32, 0.68) 70%, rgba(8, 17, 32, 0.85));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  animation: pageFade 1.2s ease-out both;
 }
-.audio-title {
-  font-size: clamp(0.78rem, 3.2vw, 0.92rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--gold);
-}
-.audio-hint {
-  font-size: clamp(0.64rem, 2.6vw, 0.74rem);
-  font-weight: 400;
-  color: rgba(217, 193, 147, 0.75);
-  letter-spacing: 0.02em;
-  text-transform: none;
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-/* Estado reproduciendo — glow dorado sutil + swap de icono */
-.audio-btn.is-playing {
-  border-color: var(--gold);
-  box-shadow:
-    0 0 0 1px rgba(199, 168, 109, 0.25),
-    0 0 28px -4px rgba(199, 168, 109, 0.5),
-    0 8px 28px -12px rgba(0, 0, 0, 0.6);
-  animation: btnGlow 2.6s ease-in-out infinite;
+.intro-play {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  background: radial-gradient(circle, rgba(199, 168, 109, 0.18), rgba(15, 61, 94, 0.12) 70%);
+  box-shadow: 0 0 30px -6px rgba(199, 168, 109, 0.5);
+  animation: introPulse 2.2s ease-in-out infinite;
 }
-.audio-btn.is-playing .icon-music { display: none; }
-.audio-btn.is-playing .icon-pause { display: block; }
+.intro-play svg { margin-left: 3px; }   /* centra ópticamente el triángulo */
+
+.intro-text {
+  font-size: clamp(0.78rem, 3.4vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.intro-sub {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-size: clamp(1.4rem, 6vw, 1.8rem);
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.9;
+}
+
+@keyframes introPulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 26px -8px rgba(199, 168, 109, 0.45); }
+  50%      { transform: scale(1.06); box-shadow: 0 0 38px -4px rgba(199, 168, 109, 0.72); }
+}
 
 /* =============================================================
    Partículas doradas — muy sutiles, concentradas abajo-derecha
@@ -382,15 +464,16 @@ img { display: block; max-width: 100%; }
   position: absolute;
   bottom: -40px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%,
-    rgba(199, 168, 109, 0.38),
-    rgba(199, 168, 109, 0.20) 55%,
-    rgba(199, 168, 109, 0.06) 75%,
-    transparent 80%);
-  border: 1px solid rgba(199, 168, 109, 0.30);
-  box-shadow:
-    0 0 8px rgba(199, 168, 109, 0.25),
-    inset 0 0 6px rgba(199, 168, 109, 0.18);
+  background:
+    /* brillo especular pequeño */
+    radial-gradient(circle at 34% 30%, rgba(216, 191, 142, 0.7), rgba(216, 191, 142, 0) 22%),
+    /* aro dorado en el borde; interior transparente (no desenfocado) */
+    radial-gradient(circle at 50% 50%,
+      rgba(199, 168, 109, 0) 0%,
+      rgba(199, 168, 109, 0) 62%,
+      rgba(199, 168, 109, 0.50) 82%,
+      rgba(199, 168, 109, 0.60) 91%,
+      rgba(199, 168, 109, 0) 100%);
   opacity: 0;
   animation: floatUp linear infinite;
 }
@@ -428,15 +511,22 @@ img { display: block; max-width: 100%; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes btnGlow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(199,168,109,0.22), 0 0 22px -6px rgba(199,168,109,0.40), 0 8px 28px -12px rgba(0,0,0,0.6); }
-  50%      { box-shadow: 0 0 0 1px rgba(199,168,109,0.32), 0 0 34px -2px rgba(199,168,109,0.60), 0 8px 28px -12px rgba(0,0,0,0.6); }
+/* Ecualizador de la onda al reproducir */
+@keyframes eq {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+
+/* Latido sutil del círculo de play al reproducir */
+@keyframes corePulse {
+  0%, 100% { box-shadow: 0 0 18px -6px rgba(199, 168, 109, 0.5); }
+  50%      { box-shadow: 0 0 26px -3px rgba(199, 168, 109, 0.8); }
 }
 
 @keyframes floatUp {
   0%   { opacity: 0; transform: translate(0, 0); }
-  10%  { opacity: 0.6; }
-  85%  { opacity: 0.5; }
+  10%  { opacity: 0.8; }
+  85%  { opacity: 0.65; }
   100% { opacity: 0; transform: translate(var(--dx, 0), -112dvh); }
 }
 
@@ -478,10 +568,13 @@ img { display: block; max-width: 100%; }
   .role,
   .forever,
   .audio-btn,
+  .intro,
+  .intro-play,
   .particle {
     animation: none !important;
   }
   .hero-photo { transform: scale(1.04); }
   .particles { display: none; }
-  .audio-btn.is-playing { animation: none; }
+  .audio-btn.is-playing .wave i,
+  .audio-btn.is-playing .audio-core { animation: none !important; transform: none; }
 }
