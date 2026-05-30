@@ -1,0 +1,439 @@
+/* =============================================================
+   "Mar eterno" — Homenaje a Jesús David Andrade Guerra
+   CSS escrito a mano · mobile-first · sin dependencias
+   ============================================================= */
+
+/* ---------- Tokens / paleta exacta ---------- */
+:root {
+  --navy-deep: #081120;   /* azul naval profundo — overlay base */
+  --ocean:     #0F3D5E;   /* azul océano — gradientes suaves */
+  --warm-white:#F8F6F2;   /* blanco cálido — texto principal */
+  --gold:      #C7A86D;   /* dorado tenue — nombre y detalles */
+  --soft-gray: #A8ADB4;   /* gris suave — texto secundario */
+
+  --poster-max: 480px;    /* ancho tipo póster en pantallas grandes */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Reset mínimo ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;           /* sin scroll */
+  background: var(--navy-deep);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--warm-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Animación 1 — entrada inicial: fade-in suave de toda la página */
+  animation: pageFade 1.5s ease-out both;
+}
+
+img { display: block; max-width: 100%; }
+
+/* =============================================================
+   Layout del póster
+   ============================================================= */
+.poster {
+  position: relative;
+  width: 100%;
+  max-width: var(--poster-max);
+  height: 100dvh;
+  margin: 0 auto;            /* centrado, con bandas navy a los lados */
+  overflow: hidden;
+  isolation: isolate;        /* contexto de apilamiento propio */
+}
+
+/* ---------- CAPA 1 — Fondo cinematográfico ---------- */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: blur(10px) saturate(1.05) brightness(0.85);
+  transform: scale(1.06);    /* compensa el blur en los bordes */
+  /* Animación 2 — zoom cinematográfico casi imperceptible */
+  animation: bgZoom 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Overlay navy en gradiente (no negro puro) */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(120% 80% at 50% 18%, rgba(15, 61, 94, 0.30) 0%, rgba(8, 17, 32, 0.55) 55%, rgba(8, 17, 32, 0.92) 100%),
+    linear-gradient(180deg, rgba(8, 17, 32, 0.55) 0%, rgba(8, 17, 32, 0.20) 38%, rgba(8, 17, 32, 0.85) 78%, var(--navy-deep) 100%);
+}
+
+/* =============================================================
+   CAPA 2 — Contenido
+   ============================================================= */
+.content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + clamp(0.5rem, 2dvh, 1.25rem))
+    clamp(1.25rem, 6vw, 2rem)
+    calc(env(safe-area-inset-bottom, 0px) + clamp(0.75rem, 2.5dvh, 1.5rem));
+  gap: clamp(0.5rem, 1.6dvh, 1rem);
+}
+
+/* ---------- Foto principal ---------- */
+.hero {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  flex: 1 1 auto;            /* ocupa el espacio disponible y puede encoger */
+  min-height: 0;
+  max-height: 68%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Animación 3 — entrada de la foto */
+  animation: photoRise 1.2s ease-out 0.2s both;
+}
+
+.hero-photo {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 28px;
+  /* Grading cinematográfico sutil: algo menos saturado y cálido */
+  filter: saturate(0.93) brightness(0.97) contrast(1.03);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.65),
+    0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  /* Funde el borde inferior con el fondo navy → efecto "mar eterno" */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,0.45) 90%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,0.45) 90%, transparent 100%);
+}
+
+/* Velo cinematográfico sobre la foto: vignette navy + toque dorado cálido */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 17, 32, 0.30) 0%, rgba(8, 17, 32, 0) 24%, rgba(8, 17, 32, 0) 52%, rgba(8, 17, 32, 0.55) 100%),
+    linear-gradient(0deg, rgba(199, 168, 109, 0.12), rgba(199, 168, 109, 0) 42%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,0.45) 90%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 72%, rgba(0,0,0,0.45) 90%, transparent 100%);
+}
+
+/* ---------- Frase memorial ---------- */
+.quote {
+  position: relative;
+  margin: 0;
+  max-width: 30ch;
+  /* Animación 4 — entrada de texto */
+  animation: textFade 1.4s ease-out 0.6s both;
+}
+
+.quote-mark {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.4rem, 9vw, 3.2rem);
+  line-height: 0.4;
+  color: var(--gold);
+  opacity: 0.85;
+  margin-bottom: 0.15em;
+}
+
+.quote-text {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: var(--warm-white);
+  font-size: clamp(1.12rem, 4.6vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  margin: 0.42em 0;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Separador dorado ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: clamp(120px, 40%, 180px);
+  animation: textFade 1.4s ease-out 0.75s both;
+}
+
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(199, 168, 109, 0.65));
+}
+.divider-line:last-child {
+  background: linear-gradient(90deg, rgba(199, 168, 109, 0.65), transparent);
+}
+.divider-dot {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  opacity: 0.9;
+}
+
+/* ---------- Nombre ---------- */
+.name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  animation: textFade 1.4s ease-out 0.85s both;
+}
+
+.name-first {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 6.6vw, 2.1rem);
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+}
+
+.name-last {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.72rem, 3vw, 0.92rem);
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+/* ---------- Subtítulo / rol ---------- */
+.role {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--soft-gray);
+  font-size: clamp(0.66rem, 2.8vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: textFade 1.4s ease-out 0.95s both;
+}
+.role-icon { color: var(--gold); opacity: 0.85; flex: none; }
+
+/* ---------- Frase íntima ---------- */
+.forever {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  color: var(--gold);
+  opacity: 0.92;
+  letter-spacing: 0.01em;
+  animation: textFade 1.4s ease-out 1.05s both;
+}
+
+/* =============================================================
+   Botón de audio — glassmorphism oscuro, pill
+   ============================================================= */
+.audio-btn {
+  margin-top: clamp(0.25rem, 1.2dvh, 0.75rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 56px;          /* touch target cómodo (>44px) */
+  padding: 0.7rem 1.4rem 0.7rem 0.9rem;
+  border-radius: 999px;      /* pill */
+  border: 1px solid rgba(199, 168, 109, 0.45);
+  background: rgba(8, 17, 32, 0.45);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--warm-white);
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(248, 246, 242, 0.08);
+  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.4s ease, background 0.3s ease;
+  animation: textFade 1.4s ease-out 1.15s both;
+}
+
+.audio-btn:hover { transform: translateY(-1px); border-color: rgba(199, 168, 109, 0.7); }
+.audio-btn:active { transform: translateY(0) scale(0.99); }
+.audio-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Disco del icono */
+.audio-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(199, 168, 109, 0.22), rgba(15, 61, 94, 0.25));
+  border: 1px solid rgba(199, 168, 109, 0.35);
+  color: var(--gold);
+}
+.audio-icon svg { grid-area: 1 / 1; }     /* music y pause apilados */
+.icon-pause { display: none; }
+
+.audio-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.audio-title {
+  font-size: clamp(0.85rem, 3.4vw, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.audio-hint {
+  font-size: clamp(0.66rem, 2.6vw, 0.74rem);
+  font-weight: 400;
+  color: var(--soft-gray);
+  letter-spacing: 0.02em;
+}
+
+/* Estado reproduciendo — glow dorado sutil + swap de icono */
+.audio-btn.is-playing {
+  border-color: rgba(199, 168, 109, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(199, 168, 109, 0.25),
+    0 0 28px -4px rgba(199, 168, 109, 0.45),
+    0 8px 28px -12px rgba(0, 0, 0, 0.6);
+  animation: btnGlow 2.6s ease-in-out infinite;
+}
+.audio-btn.is-playing .icon-music { display: none; }
+.audio-btn.is-playing .icon-pause { display: block; }
+
+/* =============================================================
+   Partículas doradas — muy sutiles
+   ============================================================= */
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 168, 109, 0.9), rgba(199, 168, 109, 0));
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+.particle:nth-child(1) { left: 12%; animation-duration: 22s; animation-delay: 0s;  transform: scale(0.8); }
+.particle:nth-child(2) { left: 28%; animation-duration: 28s; animation-delay: 6s;  transform: scale(1.1); }
+.particle:nth-child(3) { left: 47%; animation-duration: 25s; animation-delay: 3s;  transform: scale(0.7); }
+.particle:nth-child(4) { left: 63%; animation-duration: 30s; animation-delay: 9s;  transform: scale(1); }
+.particle:nth-child(5) { left: 79%; animation-duration: 24s; animation-delay: 12s; transform: scale(0.9); }
+.particle:nth-child(6) { left: 90%; animation-duration: 27s; animation-delay: 2s;  transform: scale(0.6); }
+
+/* =============================================================
+   Keyframes
+   ============================================================= */
+@keyframes pageFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bgZoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.10); }   /* ~1.06 visible de delta = sutil */
+}
+
+@keyframes photoRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(199,168,109,0.22), 0 0 22px -6px rgba(199,168,109,0.40), 0 8px 28px -12px rgba(0,0,0,0.6); }
+  50%      { box-shadow: 0 0 0 1px rgba(199,168,109,0.32), 0 0 34px -2px rgba(199,168,109,0.60), 0 8px 28px -12px rgba(0,0,0,0.6); }
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(0) scale(var(--s, 1)); }
+  12%  { opacity: 0.5; }
+  85%  { opacity: 0.35; }
+  100% { opacity: 0; transform: translateY(-100dvh) scale(var(--s, 1)); }
+}
+
+/* =============================================================
+   Ajustes responsive
+   ============================================================= */
+
+/* Pantallas cortas (móviles pequeños / landscape): compactar la foto */
+@media (max-height: 720px) {
+  .hero { max-height: 58%; }
+  .content { gap: clamp(0.35rem, 1.2dvh, 0.7rem); }
+  .quote-text { margin: 0.32em 0; }
+}
+
+@media (max-height: 600px) {
+  .hero { max-height: 50%; }
+  .quote-text:not(:first-of-type) { display: none; } /* deja la 1ª estrofa */
+}
+
+/* Degradación elegante en alturas extremas: permitir scroll antes que recortar */
+@media (max-height: 480px) {
+  html, body { overflow-y: auto; }
+  .poster { height: auto; min-height: 100dvh; }
+}
+
+/* =============================================================
+   Accesibilidad — movimiento reducido
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .bg-image,
+  .hero,
+  .quote,
+  .divider,
+  .name,
+  .role,
+  .forever,
+  .audio-btn,
+  .particle {
+    animation: none !important;
+  }
+  .bg-image { transform: scale(1.06); }
+  .particles { display: none; }
+  .audio-btn.is-playing { animation: none; }
+}

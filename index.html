@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover para respetar notch/safe-areas y permitir 100dvh real en iOS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081120" />
+  <meta name="description" content="Homenaje en memoria de Jesús David Andrade Guerra, Suboficial de la Armada Nacional de Colombia. Siempre en nuestros corazones." />
+  <title>En memoria de Jesús David Andrade Guerra</title>
+
+  <!-- Tipografías: Cormorant Garamond (frase) + Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Póster cinematográfico de una sola vista (100dvh, sin scroll) -->
+  <main class="poster">
+
+    <!-- CAPA 1 — Fondo cinematográfico: misma foto, desenfocada, con zoom sutil -->
+    <div class="bg-layer" aria-hidden="true">
+      <img class="bg-image" src="fotografia.png" alt="" />
+    </div>
+    <!-- Overlay navy en gradiente (no negro puro) para legibilidad y calidez -->
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <!-- Partículas doradas decorativas, muy sutiles (puro CSS) -->
+    <div class="particles" aria-hidden="true">
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+    </div>
+
+    <!-- CAPA 2 — Contenido principal -->
+    <section class="content">
+
+      <!-- Foto principal nítida, fundida con el mar en el borde inferior -->
+      <figure class="hero">
+        <img class="hero-photo" src="fotografia.png"
+             alt="Jesús David Andrade Guerra con uniforme naval blanco frente al mar" />
+      </figure>
+
+      <!-- Frase memorial -->
+      <blockquote class="quote">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="quote-text">
+          Llegamos sin nada<br />
+          y nos iremos sin nada,
+        </p>
+        <p class="quote-text">
+          excepto todo lo vivido, amado,<br />
+          reído, bailado y disfrutado.
+        </p>
+        <p class="quote-text">
+          Todo lo demás es prestado.
+        </p>
+      </blockquote>
+
+      <!-- Separador decorativo dorado muy sutil -->
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-dot"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- Nombre -->
+      <h1 class="name">
+        <span class="name-first">Jesús David</span>
+        <span class="name-last">Andrade Guerra</span>
+      </h1>
+
+      <!-- Subtítulo con ancla -->
+      <p class="role">
+        <!-- Lucide: Anchor (SVG inline) -->
+        <svg class="role-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="3" />
+          <line x1="12" y1="22" x2="12" y2="8" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+        </svg>
+        <span>Suboficial de la Armada Nacional</span>
+      </p>
+
+      <!-- Frase íntima final -->
+      <p class="forever">Siempre en nuestros corazones &#9825;</p>
+
+      <!-- Botón de audio (sin autoplay; el usuario debe tocar) -->
+      <button id="audio-btn" class="audio-btn" type="button" aria-pressed="false"
+              aria-label="Escuchar homenaje">
+        <span class="audio-icon" aria-hidden="true">
+          <!-- Lucide: Music4 (SVG inline) -->
+          <svg class="icon-music" viewBox="0 0 24 24" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <path d="m9 9 12-2" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <!-- Icono de pausa (se muestra al reproducir) -->
+          <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1.2" />
+            <rect x="14" y="5" width="4" height="14" rx="1.2" />
+          </svg>
+        </span>
+        <span class="audio-text">
+          <span class="audio-title">Escuchar homenaje</span>
+          <span class="audio-hint">Toca para reproducir</span>
+        </span>
+      </button>
+
+      <!-- Audio oculto. preload=none para carga rápida; loop para acompañar -->
+      <audio id="homage-audio" src="homenaje.mp3" preload="none" loop></audio>
+
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
